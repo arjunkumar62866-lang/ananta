@@ -225,7 +225,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <script src="assets/js/index.js"></script>
 <!-- PWA Handler -->
 <script src="/assets/js/app-pwa.js"></script>
-<script src="/assets/js/media-guard.js?v=1"></script>
 
 </div><!-- End #wrapper -->
 </body>

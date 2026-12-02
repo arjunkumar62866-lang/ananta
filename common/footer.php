@@ -347,4 +347,3 @@ body {
     <script src="assets/js/script.js"></script>
     <!-- PWA Service Worker & Install Handler -->
     <script src="assets/js/app-pwa.js"></script>
-    <script src="/assets/js/media-guard.js?v=1"></script>
