@@ -91,9 +91,12 @@ if ($action === 'preview') {
         SELECT r.id, r.user_id, r.package, r.package_code, r.real_fund_usd, r.bonus_amount_usd, r.date, r.count, r.lock_day
         FROM tbl_roi_one r
         JOIN user u ON u.userid = r.user_id
-        WHERE r.status = '0' AND r.count < r.lock_day AND u.active = '1' AND (r.package >= 13050 OR r.real_fund_usd >= 145.00)
+        WHERE (r.capital_withdrawal_status IS NULL OR r.capital_withdrawal_status NOT IN ('PAID', 'APPROVED', 'WITHDRAWN'))
+          AND (r.maturity_date IS NULL OR r.maturity_date >= :closing_date)
+          AND u.active = '1'
+          AND (r.package >= 13050 OR r.real_fund_usd >= 145.00)
     ");
-    $stmt->execute();
+    $stmt->execute([':closing_date' => $closing_month . '-01']);
     $allInvs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     $total_investment = 0.0;
@@ -346,10 +349,13 @@ if ($action === 'process') {
             SELECT r.id, r.user_id, r.package, r.package_code, r.real_fund_usd, r.bonus_amount_usd, r.date, r.count, r.lock_day 
             FROM tbl_roi_one r
             JOIN user u ON u.userid = r.user_id
-            WHERE r.status = '0' AND r.count < r.lock_day AND u.active = '1' AND (r.package >= 13050 OR r.real_fund_usd >= 145.00) 
+            WHERE (r.capital_withdrawal_status IS NULL OR r.capital_withdrawal_status NOT IN ('PAID', 'APPROVED', 'WITHDRAWN'))
+              AND (r.maturity_date IS NULL OR r.maturity_date >= :closing_date)
+              AND u.active = '1'
+              AND (r.package >= 13050 OR r.real_fund_usd >= 145.00) 
             FOR UPDATE
         ");
-        $invStmt->execute();
+        $invStmt->execute([':closing_date' => $closing_month . '-01']);
         $investments = $invStmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (empty($investments)) {
