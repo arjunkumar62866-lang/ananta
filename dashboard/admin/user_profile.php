@@ -286,7 +286,7 @@ $walletsConfig = [
         'name' => 'Net Balance',
         'key'  => 'amount',
         'val'  => (float)($row['amount'] ?? $row['net_balance'] ?? 0.00),
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-balance-scale',
         'color' => '#0d9488'
     ],
