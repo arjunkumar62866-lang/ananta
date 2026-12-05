@@ -4657,13 +4657,13 @@ function processUniversalAdminWalletAdjustment($admin_id, $target_user_id, $wall
             }
 
             $target_user_id = $userRow['userid'];
-            $amtBalINR = (float)($userRow['amount'] ?? 0.00);
-            $netBalINR = (float)($userRow['net_balance'] ?? 0.00);
-            $prevBalINR = max($amtBalINR, $netBalINR);
-            $prevBalUSD = round($prevBalINR / $rate, 2);
+            $amtBalUSD = (float)($userRow['amount'] ?? 0.00);
+            $netBalUSD = (float)($userRow['net_balance'] ?? 0.00);
+            $prevBalUSD = max($amtBalUSD, $netBalUSD);
+            $prevBalINR = round($prevBalUSD * $rate, 2);
 
             if ($adjType === 'DEBIT') {
-                if ($prevBalINR < ($amountInINR - 0.0001)) {
+                if ($prevBalUSD < ($amountInUSD - 0.0001)) {
                     if ($inLocalTxn) $db->rollBack();
                     $dispPrev = ($currency === 'INR') ? ('₹' . number_format($prevBalINR, 2)) : ('$' . number_format($prevBalUSD, 2));
                     return [
@@ -4671,21 +4671,21 @@ function processUniversalAdminWalletAdjustment($admin_id, $target_user_id, $wall
                         'message' => "Insufficient balance in {$walletDisplayName}. Current: {$dispPrev}, Requested Debit: {$dispAmount}. Negative balance is blocked."
                     ];
                 }
-                $newBalINR = round(max(0, $prevBalINR - $amountInINR), 2);
-                $newBalUSD = round($newBalINR / $rate, 2);
+                $newBalUSD = round(max(0, $prevBalUSD - $amountInUSD), 2);
+                $newBalINR = round($newBalUSD * $rate, 2);
                 $updStmt = $db->prepare("UPDATE user SET
                     amount = GREATEST(0, CAST(amount AS DECIMAL(15,2)) - :amt),
                     net_balance = GREATEST(0, CAST(net_balance AS DECIMAL(15,2)) - :amt)
                     WHERE userid = :userid");
-                $updStmt->execute([':amt' => $amountInINR, ':userid' => $target_user_id]);
+                $updStmt->execute([':amt' => $amountInUSD, ':userid' => $target_user_id]);
             } else {
-                $newBalINR = round($prevBalINR + $amountInINR, 2);
-                $newBalUSD = round($newBalINR / $rate, 2);
+                $newBalUSD = round($prevBalUSD + $amountInUSD, 2);
+                $newBalINR = round($newBalUSD * $rate, 2);
                 $updStmt = $db->prepare("UPDATE user SET
                     amount = CAST(amount AS DECIMAL(15,2)) + :amt,
                     net_balance = CAST(net_balance AS DECIMAL(15,2)) + :amt
                     WHERE userid = :userid");
-                $updStmt->execute([':amt' => $amountInINR, ':userid' => $target_user_id]);
+                $updStmt->execute([':amt' => $amountInUSD, ':userid' => $target_user_id]);
             }
 
         } elseif ($isActiveInvestment) {

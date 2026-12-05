@@ -564,7 +564,7 @@ $(document).ready(function(){
     });
 
     $(document).on('click', '.btnViewDetails', function(){
-        let id = $(arguments[0].currentTarget).data('id');
+        let id = $(this).data('id');
         $('#modalDetailsBody').html('<div class="text-center py-4"><i class="fa fa-spinner fa-spin fa-2x"></i> Loading audit record...</div>');
         $('#modalDetails').modal('show');
 
