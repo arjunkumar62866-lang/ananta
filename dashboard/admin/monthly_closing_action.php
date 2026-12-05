@@ -421,7 +421,7 @@ if ($action === 'process') {
         $closing_id = $pdo->lastInsertId();
 
         // Prepared statements for user credit, investment update & transaction logging
-        $updUser = $pdo->prepare("UPDATE user SET amount = amount + :profit, profit_income_wallet = profit_income_wallet + :profit, user_growth_wallet = user_growth_wallet + :profit WHERE userid = :user_id");
+        $updUser = $pdo->prepare("UPDATE user SET amount = amount + :profit_usd, profit_income_wallet = profit_income_wallet + :profit, user_growth_wallet = user_growth_wallet + :profit WHERE userid = :user_id");
         $updInv = $pdo->prepare("UPDATE tbl_roi_one SET count = count + 1, totalincome = totalincome + :profit, amount = :profit, closingdate = :closing_date, status = :status WHERE id = :id");
         $insTxn = $pdo->prepare("
             INSERT INTO tbl_transaction 
@@ -444,8 +444,9 @@ if ($action === 'process') {
                 $subject = "Monthly Profit Income ({$closing_month} @ {$profit_percentage}% - Base: {$baseUsdStr})";
             }
 
-            // 1. Credit dedicated Profit Income Wallet
+            // 1. Credit dedicated Profit Income Wallet (INR) and Net Balance (USD)
             $updUser->execute([
+                ':profit_usd' => round($profit / 90.0, 2),
                 ':profit' => $profit,
                 ':user_id' => $inv['user_id']
             ]);
