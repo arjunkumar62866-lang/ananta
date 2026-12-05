@@ -572,29 +572,38 @@ if ($action === 'details') {
         exit;
     }
 
-    // Fetch total profit sharing generated for this closing month from tbl_daily_levelinc
-    $psStmt = $pdo->prepare("SELECT COALESCE(SUM(CAST(amount AS DECIMAL(15,2))), 0) FROM tbl_daily_levelinc WHERE closing_month = :month");
-    $psStmt->execute([':month' => $closing['closing_month']]);
-    $total_sharing = (float)$psStmt->fetchColumn();
+    $total_sharing = 0.0;
+    try {
+        $psStmt = $pdo->prepare("SELECT COALESCE(SUM(CAST(amount AS DECIMAL(15,2))), 0) FROM tbl_daily_levelinc WHERE closing_month = :month");
+        $psStmt->execute([':month' => $closing['closing_month']]);
+        $total_sharing = (float)$psStmt->fetchColumn();
+    } catch (Exception $e) {}
 
-    // Fetch actual Mentor Income credited and count from schedule
-    $miStmt = $pdo->prepare("SELECT COALESCE(SUM(payout_amount), 0) FROM tbl_mentor_income_schedule WHERE closing_month = :month AND status = 'CREDITED'");
-    $miStmt->execute([':month' => $closing['closing_month']]);
-    $mentor_income_paid = (float)$miStmt->fetchColumn();
+    $mentor_income_paid = 0.0;
+    $mentor_payout_count = 0;
+    try {
+        $miStmt = $pdo->prepare("SELECT COALESCE(SUM(payout_amount), 0) FROM tbl_mentor_income_schedule WHERE closing_month = :month AND status = 'CREDITED'");
+        $miStmt->execute([':month' => $closing['closing_month']]);
+        $mentor_income_paid = (float)$miStmt->fetchColumn();
 
-    $miCntStmt = $pdo->prepare("SELECT COUNT(*) FROM tbl_mentor_income_schedule WHERE closing_month = :month AND status = 'CREDITED'");
-    $miCntStmt->execute([':month' => $closing['closing_month']]);
-    $mentor_payout_count = (int)$miCntStmt->fetchColumn();
+        $miCntStmt = $pdo->prepare("SELECT COUNT(*) FROM tbl_mentor_income_schedule WHERE closing_month = :month AND status = 'CREDITED'");
+        $miCntStmt->execute([':month' => $closing['closing_month']]);
+        $mentor_payout_count = (int)$miCntStmt->fetchColumn();
+    } catch (Exception $e) {}
 
-    // Fetch Direct Bonus paid for this month
-    $dbStmt = $pdo->prepare("SELECT COALESCE(SUM(installment_amount), 0) FROM tbl_direct_bonus_schedule WHERE closing_month = :month AND status = 'CREDITED'");
-    $dbStmt->execute([':month' => $closing['closing_month']]);
-    $direct_bonus_paid = (float)$dbStmt->fetchColumn();
+    $direct_bonus_paid = 0.0;
+    try {
+        $dbStmt = $pdo->prepare("SELECT COALESCE(SUM(installment_amount), 0) FROM tbl_direct_bonus_schedule WHERE DATE_FORMAT(credited_at, '%Y-%m') = :month AND status = 'CREDITED'");
+        $dbStmt->execute([':month' => $closing['closing_month']]);
+        $direct_bonus_paid = (float)$dbStmt->fetchColumn();
+    } catch (Exception $e) {}
 
-    // Fetch VIP Club paid for this month
-    $vipStmt = $pdo->prepare("SELECT COALESCE(SUM(total_payout), 0) FROM tbl_vip_monthly_schedule WHERE closing_month = :month AND status = 'CREDITED'");
-    $vipStmt->execute([':month' => $closing['closing_month']]);
-    $vip_club_paid = (float)$vipStmt->fetchColumn();
+    $vip_club_paid = 0.0;
+    try {
+        $vipStmt = $pdo->prepare("SELECT COALESCE(SUM(total_payout), 0) FROM tbl_vip_monthly_schedule WHERE closing_month = :month AND status = 'CREDITED'");
+        $vipStmt->execute([':month' => $closing['closing_month']]);
+        $vip_club_paid = (float)$vipStmt->fetchColumn();
+    } catch (Exception $e) {}
 
     $rate = function_exists('getUSDToINRRate') ? getUSDToINRRate($pdo) : 90.0;
     if ($rate <= 0) $rate = 90.0;
