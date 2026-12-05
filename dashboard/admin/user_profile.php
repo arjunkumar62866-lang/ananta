@@ -310,7 +310,7 @@ $walletsConfig = [
         'name' => 'Profit Income',
         'key'  => 'profit_income_wallet',
         'val'  => $piVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-money',
         'color' => '#8b5cf6'
     ],
@@ -318,7 +318,7 @@ $walletsConfig = [
         'name' => 'Profit Sharing',
         'key'  => 'profit_sharing_wallet',
         'val'  => $psVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-share-alt',
         'color' => '#ec4899'
     ],
@@ -326,7 +326,7 @@ $walletsConfig = [
         'name' => 'Direct Bonus',
         'key'  => 'direct_bonus_wallet',
         'val'  => $dbVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-gift',
         'color' => '#f59e0b'
     ],
@@ -334,7 +334,7 @@ $walletsConfig = [
         'name' => 'Mentor Income',
         'key'  => 'mentor_income_wallet',
         'val'  => $miVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-user-secret',
         'color' => '#6366f1'
     ],
@@ -342,7 +342,7 @@ $walletsConfig = [
         'name' => 'Rank Reward',
         'key'  => 'rank_reward_wallet',
         'val'  => $rrVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-trophy',
         'color' => '#eab308'
     ],
@@ -350,7 +350,7 @@ $walletsConfig = [
         'name' => 'VIP Club Income',
         'key'  => 'vip_club_wallet',
         'val'  => $vipVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-star',
         'color' => '#3b82f6'
     ],
@@ -358,7 +358,7 @@ $walletsConfig = [
         'name' => 'User Growth',
         'key'  => 'user_growth_wallet',
         'val'  => $userGrowthVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-level-up',
         'color' => '#10b981'
     ],
@@ -366,7 +366,7 @@ $walletsConfig = [
         'name' => 'Company Turnover Income',
         'key'  => 'company_turnover_wallet',
         'val'  => $ctVal,
-        'is_inr' => true,
+        'is_inr' => false,
         'icon' => 'fa-building',
         'color' => '#14b8a6'
     ]

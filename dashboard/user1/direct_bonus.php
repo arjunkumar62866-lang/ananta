@@ -341,7 +341,7 @@ table.ananta-custom-table tbody td {
                                 <div>
                                     <div class="px-3 py-2" style="background: #ffffff; border-radius: 14px; border: 1px solid rgba(234, 88, 12, 0.2); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
                                         <span class="text-muted d-block" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Total Direct Bonus</span>
-                                        <span class="font-weight-bold" style="font-size: 18px; color: #ea580c; font-weight: 800;"><?php echo formatCurrencyFromINR($direct_bonus_total, $selectedCurrency); ?></span>
+                                        <span class="font-weight-bold" style="font-size: 18px; color: #ea580c; font-weight: 800;"><?php echo formatCurrency($direct_bonus_total, $selectedCurrency); ?></span>
                                     </div>
                                 </div>
                             </div>

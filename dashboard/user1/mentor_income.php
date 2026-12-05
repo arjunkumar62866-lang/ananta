@@ -141,7 +141,7 @@ body.bg-theme1 {
                         <div>
                             <div class="p-3 bg-white border rounded-3 text-end shadow-sm">
                                 <span class="text-muted d-block text-uppercase fw-bold" style="font-size:11px;">Mentor Income Wallet</span>
-                                <span class="h4 fw-extrabold text-success mb-0"><?php echo formatCurrencyFromINR($mentor_income_display, $selectedCurrency); ?></span>
+                                <span class="h4 fw-extrabold text-success mb-0"><?php echo formatCurrency($mentor_income_display, $selectedCurrency); ?></span>
                             </div>
                         </div>
                     </div>
