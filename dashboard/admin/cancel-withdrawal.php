@@ -66,7 +66,7 @@ if (!empty($uid) && $tid > 0) {
             $updTxnType->execute([':id' => $tid]);
 
             $updUser = $pdo->prepare("UPDATE user SET amount = amount + :amt WHERE userid = :uid");
-            $updUser->execute([':amt' => $refundAmtInr, ':uid' => $uid]);
+            $updUser->execute([':amt' => $grossUsd, ':uid' => $uid]);
 
             $notifMsg = "Your withdrawal request #{$tid} of $" . number_format($grossUsd, 2) . " (₹" . number_format($refundAmtInr, 2) . ") has been rejected/cancelled by Admin. Reason: " . $adminRemarks;
             $alertMsg = "Withdrawal Request #{$tid} Rejected & $" . number_format($grossUsd, 2) . " (₹" . number_format($refundAmtInr, 2) . ") Refunded to User Net Balance Successfully.";

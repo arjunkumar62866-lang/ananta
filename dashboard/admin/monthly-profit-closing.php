@@ -563,10 +563,17 @@ $(document).ready(function(){
         });
     });
 
-    $(document).on('click', '.btnViewDetails', function(){
+    $(document).on('click', '.btnViewDetails', function(e){
+        e.preventDefault();
         let id = $(this).data('id');
         $('#modalDetailsBody').html('<div class="text-center py-4"><i class="fa fa-spinner fa-spin fa-2x"></i> Loading audit record...</div>');
-        $('#modalDetails').modal('show');
+        if (typeof $.fn.modal === 'function') {
+            $('#modalDetails').modal('show');
+        } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            new bootstrap.Modal(document.getElementById('modalDetails')).show();
+        } else {
+            $('#modalDetails').addClass('show').css('display', 'block');
+        }
 
         $.ajax({
             url: 'monthly_closing_action.php',
