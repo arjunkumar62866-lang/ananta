@@ -4078,17 +4078,16 @@ function processUserWithdrawalRequest($userid, $withdrawalMethod, $amount, $txnK
         $rate = function_exists('getUSDToINRRate') ? getUSDToINRRate($db) : 90.0;
         if ($rate <= 0) $rate = 90.0;
 
-        $userBalInr = (float)$uRow['amount'];
-        $userBalUsd = round($userBalInr / $rate, 2);
+        $userBalUsd = round((float)$uRow['amount'], 2);
+        $userBalInr = round($userBalUsd * $rate, 2);
 
         if ($userBalUsd < $amount) {
             if ($inLocalTxn) $db->rollBack();
             return ['status' => 'error', 'message' => "Insufficient wallet balance ($" . number_format($userBalUsd, 2) . " / ₹" . number_format($userBalInr, 2) . "). Requested: $" . number_format($amount, 2)];
         }
 
-        // Deduct requested amount (converted to INR) from user Net Balance (which is stored in INR)
-        $deductInr = round($amount * $rate, 2);
-        $db->prepare("UPDATE user SET amount = GREATEST(0, amount - :amt) WHERE userid = :uid")->execute([':amt' => $deductInr, ':uid' => $userid]);
+        // Deduct requested amount (in USD) from user Net Balance (stored in USD)
+        $db->prepare("UPDATE user SET amount = GREATEST(0, amount - :amt), net_balance = GREATEST(0, net_balance - :amt) WHERE userid = :uid")->execute([':amt' => $amount, ':uid' => $userid]);
 
         // Calculate applicable charge based on selected withdrawal method:
         // INR: 8% deduction (e.g. ₹10,000 withdrawal = ₹800 charge, net payable ₹9,200)
