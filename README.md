@@ -73,7 +73,7 @@ Press `Ctrl + C` in your terminal window running the server.
 #### Commit & Push Code Updates to GitHub:
 ```bash
 git add .
-git commit -m "Fix : admin access control "
+git commit -m "Fix : remove all un necessary file and folder and images"
 git push origin main
 ```
 *(Hostinger automatically deploys code pushed to `main`, and GitHub Actions executes pending database migrations safely).*
@@ -114,7 +114,3 @@ exit
 
 ---
 
-## ⚖️ Compliance & Legal Review Note
-
-> [!IMPORTANT]
-> If this system is used for real-money investment/returns or referral-based income, applicable Indian financial, tax, KYC/AML, direct-selling/MLM and securities laws should be reviewed with qualified legal/compliance professionals before launch.
