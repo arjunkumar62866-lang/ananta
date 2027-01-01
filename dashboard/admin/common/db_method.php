@@ -1935,9 +1935,9 @@ function processDirectBonusInstallments($closing_month, $closing_date = null, $p
 
     $updWallet = $db->prepare("
         UPDATE user
-        SET amount = amount + :amount,
-            direct_bonus_wallet = direct_bonus_wallet + :amount,
-            user_growth_wallet = user_growth_wallet + :amount_growth
+        SET amount = amount + ROUND(:amount / 90, 2),
+            direct_bonus_wallet = direct_bonus_wallet + ROUND(:amount / 90, 2),
+            user_growth_wallet = user_growth_wallet + ROUND(:amount_growth / 90, 2)
         WHERE userid = :userid
     ");
 
@@ -2967,9 +2967,9 @@ function processMentorIncome($closing_month, $closing_date = null, $pdoConnectio
 
     $updWallet = $db->prepare("
         UPDATE user
-        SET amount = amount + :amount,
-            mentor_income_wallet = mentor_income_wallet + :amount,
-            user_growth_wallet = user_growth_wallet + :amount
+        SET amount = amount + ROUND(:amount / 90, 2),
+            mentor_income_wallet = mentor_income_wallet + ROUND(:amount / 90, 2),
+            user_growth_wallet = user_growth_wallet + ROUND(:amount / 90, 2)
         WHERE userid = :userid
     ");
 
